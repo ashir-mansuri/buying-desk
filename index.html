@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Buying Desk</title>
+    <meta name="description" content="Six tools for buyers and stock analysts: clean SAP records, match invoices, split suppliers, test forecasts, watch exchange rates and count stock. Your files stay on your device." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f1f2f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Buying Desk" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav id="side" aria-label="Tools">
+      <h1><a href="#">Buying Desk</a></h1>
+      <ul id="tools"></ul>
+      <footer>
+        <label class="inline">Currency <select id="currency"></select></label>
+        <p>Your files stay on this device. Nothing is uploaded.</p>
+        <p>By Ashir Mansuri</p>
+      </footer>
+    </nav>
+    <main id="main" tabindex="-1">
+      <header id="bar">
+        <a id="back" href="#" aria-label="All tools"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg>Tools</a>
+        <p id="bar-title"></p>
+      </header>
+      <div id="screens"></div>
+    </main>
+    <noscript>Buying Desk needs JavaScript to run.</noscript>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+# Every working day, compare exchange rates with 20 working days ago.
+# If one moved past the limit in watch.json, open an issue, and GitHub emails you.
+name: Daily rate check
+
+on:
+  schedule:
+    - cron: "23 22 * * 1-5" # after the Bank of Canada publishes at 16:30 in Toronto
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m desk rates watch.json > note.md
+      - name: Open an issue, unless one is still open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s note.md ] && [ "$(gh issue list --state open --search 'in:title "Exchange rates moved"' --json number --jq length)" = "0" ]; then
+            gh issue create --title "Exchange rates moved" --body-file note.md
+          fi

@@ -1,0 +1,5 @@
+{
+  "home": "CAD",
+  "currencies": ["USD", "EUR", "INR", "CNY"],
+  "limit_percent": 2
+}

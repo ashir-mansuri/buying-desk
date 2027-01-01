@@ -1,0 +1,19 @@
+{
+  "name": "buying-desk",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Six tools for buyers and stock analysts, in one app that runs on your own device",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "python3 -m unittest discover -s test",
+    "lint": "oxlint ."
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "0.4.0",
+    "@oxlint/plugins": "1.100.0",
+    "oxlint": "1.100.0",
+    "tsrs": "7.1.2"
+  }
+}
